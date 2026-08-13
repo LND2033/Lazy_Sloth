@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  number: string;
+  image: ImageMetadata;
+  alt: string;
+  active?: boolean;
+}
+
+const { number, image, alt, active = false } = Astro.props;
+---
+
+<article
+  id={`side-quest-${number}`}
+  class="side-quest-note side-quest-comic"
+  data-side-quest-panel
+  role="tabpanel"
+  aria-labelledby={`side-quest-tab-${number}`}
+  hidden={!active}
+>
+  <Image
+    class="side-quest-comic-page"
+    src={image}
+    alt={alt}
+    format="webp"
+    quality={84}
+    loading="lazy"
+    decoding="async"
+  />
+</article>

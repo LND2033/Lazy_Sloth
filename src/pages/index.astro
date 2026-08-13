@@ -1,0 +1,470 @@
+---
+import { Image } from 'astro:assets';
+import '../styles/global.css';
+import SideQuest from '../components/SideQuest.astro';
+import apocalypseCity from '../../ASSETS/apocalypse-city.webp';
+import logo from '../../ASSETS/optimized/logo.webp';
+import graveyardUnderground from '../../ASSETS/chapters/graveyard/graveyard-underground-v2.webp';
+import meteorHeroDesktop from '../../ASSETS/chapters/hero/meteor-hero-v7-desktop.webp';
+import meteorHeroMobile from '../../ASSETS/chapters/hero/meteor-hero-v7-mobile.webp';
+import storyDesktop from '../../ASSETS/chapters/story/ransomware-chase-desktop.webp';
+import storyMobile from '../../ASSETS/chapters/story/ransomware-chase-mobile.webp';
+import audioDesktop from '../../ASSETS/chapters/audio/sloth-recording-booth-desktop.webp';
+import audioMobile from '../../ASSETS/chapters/audio/sloth-recording-booth-mobile.webp';
+import thinkingDesktop from '../../ASSETS/chapters/thinking/how-i-think-v2-desktop.webp';
+import thinkingMobile from '../../ASSETS/chapters/thinking/how-i-think-v2-mobile.webp';
+import jungleSeam from '../../ASSETS/chapters/transitions/jungle-seam.webp';
+import missionDesktop from '../../ASSETS/chapters/mission/mission-systems-desktop.webp';
+import missionMobile from '../../ASSETS/chapters/mission/mission-systems-mobile.webp';
+import dinoEggClosed from '../../ASSETS/easter-egg/dino-egg-closed.png';
+import dinoEggOpen from '../../ASSETS/easter-egg/dino-egg-open.png';
+import radioComic from '../../comic/radio.png';
+import timeMachineComic from '../../comic/timemachine.png';
+import featureComic from '../../comic/feature.png';
+import pleaseAnswerComic from '../../comic/Please_Answer.png';
+import coffeeshopComic from '../../comic/Coffeeshop.png';
+import blindSpotComic from '../../comic/BLIND_SPOT.png';
+import passwordComic from '../../comic/123456.png';
+import exitComic from '../../comic/Exit.png';
+import memoryOsComic from '../../comic/Memory_OS.png';
+import debugstarComic from '../../comic/Debugstar.png';
+import wifiPineappleComic from '../../comic/wifi_pineapple.png';
+import lastProjectComic from '../../comic/Last_Project.png';
+
+const graveyardComics = [
+  {
+    id: 'memory-os',
+    name: 'MEMORY OS',
+    status: 'SUSPICIOUSLY ALIVE',
+    image: memoryOsComic,
+    alt: 'Memory OS comic: an AI memory problem grows from notes into an operating system, status suspiciously alive.'
+  },
+  {
+    id: 'debugstar',
+    name: 'DEBUGSTAR',
+    status: "AI STILL THINKS IT'S FOR DEBUGGING",
+    image: debugstarComic,
+    alt: 'DebugStar comic: remote Windows diagnostics escalate into encrypted temporary agents and a Linux relay.'
+  },
+  {
+    id: 'evil-portal',
+    name: 'EVIL PORTAL',
+    status: 'SOMEWHERE IN A DRAWER',
+    image: wifiPineappleComic,
+    alt: 'Evil Portal comic: a GL.iNet router becomes a Wi-Fi Pineapple-inspired authorized awareness project.'
+  },
+  {
+    id: 'local-ai',
+    name: 'LOCAL AI',
+    status: 'THIS COULD END DISASTROUSLY',
+    image: lastProjectComic,
+    alt: 'Final Project Graveyard comic: room for one more bad idea evolves into a local AI mission system and ends disastrously.'
+  }
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#0b0810" />
+    <meta name="description" content="SECURITY / SYSTEMS / BAD IDEAS" />
+    <link rel="icon" href={logo.src} />
+    <title>LAZY SLOTH — SECURITY / SYSTEMS / BAD IDEAS</title>
+  </head>
+  <body>
+    <a class="skip" href="#story">STORY</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Lazy Sloth — back to top">
+        <img src={logo.src} alt="Lazy Sloth" width="1254" height="1254" />
+      </a>
+      <div class="chapter-menu" data-chapter-menu>
+        <button class="chapter-toggle" type="button" aria-expanded="false" aria-controls="chapter-navigation">
+          CHAPTERS <span aria-hidden="true">＋</span>
+        </button>
+        <nav id="chapter-navigation" class="chapter-navigation" aria-label="Website chapters" hidden>
+          <a href="#top"><span>01</span> METEOR</a>
+          <a href="#story"><span>02</span> RANSOMWARE</a>
+          <a href="#audio"><span>03</span> BEFORE BREAKING SYSTEMS</a>
+          <a href="#side-quest"><span>04</span> IN THE WILD</a>
+          <a href="#thinking"><span>05</span> HOW I THINK</a>
+          <a href="#projects"><span>06</span> PROJECT GRAVEYARD</a>
+          <a href="#mission"><span>007</span> MISSION</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" style={`--world-city: url("${apocalypseCity.src}"); --seam-art: url("${jungleSeam.src}");`}>
+      <section class="scene hero" aria-labelledby="hero-title">
+        <picture class="hero-art" aria-hidden="true">
+          <source media="(max-width: 960px)" srcset={meteorHeroMobile.src} />
+          <img src={meteorHeroDesktop.src} alt="" width="1536" height="1024" fetchpriority="high" decoding="async" />
+        </picture>
+        <div class="scene-content hero-copy">
+          <p class="chapter">01 — METEOR</p>
+          <h1 id="hero-title">THE METEOR<br />WAS OUT OF<br />SCOPE.</h1>
+          <p class="hero-support serif"><strong>To be fair,</strong><br /><strong>they had zero days</strong><br /><strong>65 million years ago</strong></p>
+          <a class="comic-button" href="#story">ENTER ↓</a>
+        </div>
+      </section>
+      <div class="chapter-transition seam-a" aria-hidden="true"><img src={jungleSeam.src} alt="" width="1672" height="761" decoding="async" /></div>
+
+      <section id="story" class="scene origin" aria-labelledby="origin-title">
+        <picture class="origin-art" aria-hidden="true">
+          <source media="(max-width: 960px)" srcset={storyMobile.src} />
+          <img src={storyDesktop.src} alt="" width="1672" height="941" loading="lazy" decoding="async" fetchpriority="low" />
+        </picture>
+        <div class="scene-content origin-copy">
+          <div>
+            <p class="chapter">02 — RANSOMWARE</p>
+            <h2 id="origin-title">IT STARTED<br />WITH<br />RANSOMWARE.</h2>
+          </div>
+          <div class="origin-body serif">
+            <p>Once upon a time,<br />there was me…<br /><br />I just downloaded<br />a game.<br /><br />They hacked<br />my PC.<br /><br />I took that<br />personally.</p>
+          </div>
+        </div>
+      </section>
+      <div class="chapter-transition seam-b" aria-hidden="true"><img src={jungleSeam.src} alt="" width="1672" height="761" loading="lazy" decoding="async" /></div>
+
+      <section id="audio" class="scene audio" aria-labelledby="audio-title">
+        <picture class="audio-art" aria-hidden="true">
+          <source media="(max-width: 960px)" srcset={audioMobile.src} />
+          <img src={audioDesktop.src} alt="" width="1672" height="941" loading="lazy" decoding="async" fetchpriority="low" />
+        </picture>
+        <div class="scene-content audio-copy">
+          <p class="chapter">03 — BEFORE BREAKING SYSTEMS</p>
+          <h2 id="audio-title">BEFORE BREAKING<br />SYSTEMS</h2>
+          <p class="audio-punch">I BROKE<br />MIXES.</p>
+          <p class="serif">Audio engineering.<br />Music production.<br />Recording.</p>
+          <p class="serif audio-turn">Then somebody gave me<br />admin access.</p>
+          <p class="escalated">That escalated.</p>
+          <a
+            class="comic-button audio-listen"
+            href="https://soundcloud.com/hay-cung-chung-so-sanh/sidetracked?si=a7fb1cfca10f49d6a1cf90c52d68b9ef&amp;utm_source=clipboard&amp;utm_medium=text&amp;utm_campaign=social_sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Listen to Sidetracked on SoundCloud — opens in a new tab"
+          >LISTEN →</a>
+        </div>
+      </section>
+      <div class="chapter-transition seam-c" aria-hidden="true"><img src={jungleSeam.src} alt="" width="1672" height="761" loading="lazy" decoding="async" /></div>
+
+      <section id="side-quest" class="scene incident" aria-labelledby="incident-title">
+        <div class="scene-content incident-heading">
+          <p class="chapter">04 — IN THE WILD</p>
+          <h2 id="incident-title">FOUND<br />IN THE<br />WILD.</h2>
+          <p class="serif incident-question">Most of this started<br />with one very professional question:</p>
+          <p class="incident-quote">“what happens if I do this?”</p>
+        </div>
+
+        <div class="side-quest-switcher" data-side-quest-switcher>
+          <div class="side-quest-sign" role="tablist" aria-label="Choose a side quest">
+            <button id="side-quest-tab-001" class="side-quest-tab" type="button" role="tab" aria-selected="true" aria-controls="side-quest-001">01 EVERYTHING</button>
+            <button id="side-quest-tab-002" class="side-quest-tab" type="button" role="tab" aria-selected="false" aria-controls="side-quest-002" tabindex="-1">02 WAS</button>
+            <button id="side-quest-tab-003" class="side-quest-tab" type="button" role="tab" aria-selected="false" aria-controls="side-quest-003" tabindex="-1">03 COMPLETELY</button>
+            <button id="side-quest-tab-004" class="side-quest-tab" type="button" role="tab" aria-selected="false" aria-controls="side-quest-004" tabindex="-1">04 NORMAL</button>
+            <button id="side-quest-tab-005" class="side-quest-tab" type="button" role="tab" aria-selected="false" aria-controls="side-quest-005" tabindex="-1">05 UNTIL</button>
+            <button id="side-quest-tab-006" class="side-quest-tab" type="button" role="tab" aria-selected="false" aria-controls="side-quest-006" tabindex="-1">06 I</button>
+            <button id="side-quest-tab-007" class="side-quest-tab" type="button" role="tab" aria-selected="false" aria-controls="side-quest-007" tabindex="-1">07 GOT</button>
+            <button id="side-quest-tab-008" class="side-quest-tab" type="button" role="tab" aria-selected="false" aria-controls="side-quest-008" tabindex="-1">08 ADMIN</button>
+          </div>
+
+          <div class="side-quest-stage">
+            <SideQuest
+              number="001"
+              image={radioComic}
+              alt="Comic about tracing a strange HTTP service to an office radio, crashing it with a proof of concept, and replacing it."
+              active
+            />
+            <SideQuest
+              number="002"
+              image={timeMachineComic}
+              alt="Comic about testing an ERP clock-in timestamp and saving zero working hours."
+            />
+            <SideQuest
+              number="003"
+              image={featureComic}
+              alt="Comic about an ERP licensing decision, remembered Windows credentials, and unexpected RDP access."
+            />
+            <SideQuest
+              number="004"
+              image={pleaseAnswerComic}
+              alt="Please Answer side quest comic."
+            />
+            <SideQuest
+              number="005"
+              image={coffeeshopComic}
+              alt="Updated Coffee side quest comic."
+            />
+            <SideQuest
+              number="006"
+              image={blindSpotComic}
+              alt="Blind Spot side quest comic."
+            />
+            <SideQuest
+              number="007"
+              image={passwordComic}
+              alt="123456 side quest comic."
+            />
+            <SideQuest
+              number="008"
+              image={exitComic}
+              alt="EXIT side quest comic."
+            />
+          </div>
+        </div>
+      </section>
+      <div class="chapter-transition seam-a" aria-hidden="true"><img src={jungleSeam.src} alt="" width="1672" height="761" loading="lazy" decoding="async" /></div>
+
+      <section id="thinking" class="scene thinking" aria-labelledby="thinking-title">
+        <picture class="thinking-art" aria-hidden="true">
+          <source media="(max-width: 960px)" srcset={thinkingMobile.src} />
+          <img src={thinkingDesktop.src} alt="" width="1672" height="941" loading="lazy" decoding="async" />
+        </picture>
+        <div class="scene-content thinking-copy">
+          <div class="thinking-heading">
+            <p class="chapter">05 — HOW I THINK</p>
+            <h2 id="thinking-title">SOMETHING<br />DOESN'T<br /><span>ADD UP.</span></h2>
+            <p class="serif">That's usually<br />where I get interested.</p>
+          </div>
+          <ol class="research-loop" aria-label="HOW I THINK">
+            <li><span>01</span> QUESTION</li>
+            <li><span>02</span> ENUMERATE</li>
+            <li><span>03</span> BREAK ASSUMPTIONS</li>
+            <li><span>04</span> AUTOMATE THE BORING</li>
+            <li><span>05</span> WHY DID THAT WORK?</li>
+          </ol>
+        </div>
+        <button class="dino-egg" type="button" aria-label="Open dinosaur egg" data-dino-egg>
+          <span class="egg-visual" aria-hidden="true">
+            <Image class="egg-sprite egg-sprite-closed" src={dinoEggClosed} alt="" width={180} height={180} format="webp" loading="lazy" />
+            <Image class="egg-sprite egg-sprite-open" src={dinoEggOpen} alt="" width={180} height={180} format="webp" loading="lazy" />
+            <span class="egg-caption">Dinosaur<br />Naming System</span>
+          </span>
+        </button>
+      </section>
+      <div class="chapter-transition seam-c" aria-hidden="true"><img src={jungleSeam.src} alt="" width="1672" height="761" loading="lazy" decoding="async" /></div>
+
+      <section id="projects" class="scene graveyard" aria-labelledby="graveyard-title">
+        <img class="graveyard-backdrop" src={graveyardUnderground.src} alt="" width="1024" height="1536" loading="lazy" decoding="async" />
+        <div class="graveyard-content">
+          <div class="scene-content graveyard-heading">
+            <p class="chapter">06 — PROJECT GRAVEYARD</p>
+            <h2 id="graveyard-title">PROJECT<br />GRAVEYARD</h2>
+            <p class="serif">Some projects die.<br />Mine usually refuse to.</p>
+          </div>
+          <div class="graveyard-comics" data-graveyard-switcher>
+            <nav class="graveyard-nav" role="tablist" aria-label="Choose a Project Graveyard comic">
+              {graveyardComics.map((project, index) => (
+                <button
+                  id={`graveyard-tab-${project.id}`}
+                  class="graveyard-nav-item"
+                  type="button"
+                  role="tab"
+                  aria-selected={index === 0 ? 'true' : 'false'}
+                  aria-controls={`project-${project.id}`}
+                  tabindex={index === 0 ? '0' : '-1'}
+                >
+                  <span class="graveyard-nav-number">#{String(index + 1).padStart(3, '0')}</span>
+                  <strong>{project.name}</strong>
+                </button>
+              ))}
+            </nav>
+            <div class="graveyard-stage">
+              {graveyardComics.map((project, index) => (
+                <article
+                  id={`project-${project.id}`}
+                  class={`graveyard-comic graveyard-comic-${index + 1}`}
+                  data-number={`#${String(index + 1).padStart(3, '0')}`}
+                  role="tabpanel"
+                  aria-labelledby={`graveyard-tab-${project.id}`}
+                  hidden={index !== 0}
+                >
+                  <Image
+                    class="graveyard-comic-page"
+                    src={project.image}
+                    alt={project.alt}
+                    format="webp"
+                    quality={84}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="chapter-transition seam-b" aria-hidden="true"><img src={jungleSeam.src} alt="" width="1672" height="761" loading="lazy" decoding="async" /></div>
+
+      <section id="mission" class="scene mission" aria-labelledby="mission-title">
+        <picture class="mission-art" aria-hidden="true">
+          <source media="(max-width: 960px)" srcset={missionMobile.src} />
+          <img src={missionDesktop.src} alt="" width="1672" height="941" loading="lazy" decoding="async" fetchpriority="low" />
+        </picture>
+        <div class="scene-content mission-copy">
+          <p class="chapter">007 — MISSION</p>
+          <h2 id="mission-title">I GOT A COUPLE OF<br />TRICKS UP MY SLEEVE</h2>
+          <p class="mission-hook">TO BE THE NEXT<br />SECURITY BREACH</p>
+          <p class="mission-need">I DON'T NEED<br />ANOTHER LAB.<br /><span>I NEED<br />A MISSION.</span></p>
+          <div class="mission-actions">
+            <p class="mission-warning">Brace for Impact</p>
+            <a id="contact" class="mission-brief" href="mailto:info@lazysloth.de" aria-label="Email Lazy Sloth at info@lazysloth.de">
+              <h3>CONTACT THE SLOTH</h3>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script is:inline>
+      document.querySelectorAll('[data-chapter-menu]').forEach((menu) => {
+        const toggle = menu.querySelector('.chapter-toggle');
+        const navigation = menu.querySelector('.chapter-navigation');
+        const links = Array.from(navigation.querySelectorAll('a'));
+        const chapters = links.map((link, index) => ({
+          link,
+          section: index === 0 ? document.querySelector('.hero') : document.querySelector(link.getAttribute('href'))
+        })).filter((chapter) => chapter.section);
+        let updateQueued = false;
+
+        const setOpen = (open) => {
+          toggle.setAttribute('aria-expanded', String(open));
+          navigation.hidden = !open;
+        };
+
+        toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+        const updateCurrentChapter = () => {
+          const marker = window.scrollY + (window.innerHeight * .34);
+          let current = chapters[0];
+          chapters.forEach((chapter) => {
+            if (chapter.section.offsetTop <= marker) current = chapter;
+          });
+          links.forEach((link) => {
+            if (link === current?.link) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+          });
+          updateQueued = false;
+        };
+
+        const queueCurrentChapterUpdate = () => {
+          if (updateQueued) return;
+          updateQueued = true;
+          window.requestAnimationFrame(updateCurrentChapter);
+        };
+
+        links.forEach((link) => link.addEventListener('click', () => setOpen(false)));
+        window.addEventListener('scroll', queueCurrentChapterUpdate, { passive: true });
+        window.addEventListener('resize', queueCurrentChapterUpdate);
+        updateCurrentChapter();
+        menu.addEventListener('keydown', (event) => {
+          if (event.key !== 'Escape' || navigation.hidden) return;
+          setOpen(false);
+          toggle.focus();
+        });
+        document.addEventListener('click', (event) => {
+          if (!menu.contains(event.target)) setOpen(false);
+        });
+      });
+
+      document.querySelectorAll('[data-side-quest-switcher]').forEach((switcher) => {
+        const tabs = Array.from(switcher.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(switcher.querySelectorAll('[data-side-quest-panel]'));
+
+        const selectQuest = (nextTab) => {
+          tabs.forEach((tab) => {
+            const selected = tab === nextTab;
+            tab.setAttribute('aria-selected', String(selected));
+            tab.setAttribute('tabindex', selected ? '0' : '-1');
+          });
+
+          panels.forEach((panel) => {
+            panel.hidden = panel.id !== nextTab.getAttribute('aria-controls');
+          });
+        };
+
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => selectQuest(tab));
+          tab.addEventListener('keydown', (event) => {
+            let nextIndex = index;
+            if (event.key === 'ArrowDown' || event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+            else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+            else if (event.key === 'Home') nextIndex = 0;
+            else if (event.key === 'End') nextIndex = tabs.length - 1;
+            else return;
+
+            event.preventDefault();
+            selectQuest(tabs[nextIndex]);
+            tabs[nextIndex].focus();
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-graveyard-switcher]').forEach((switcher) => {
+        const tabs = Array.from(switcher.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(switcher.querySelectorAll('[role="tabpanel"]'));
+
+        const selectProject = (nextTab, updateHash = true) => {
+          tabs.forEach((tab) => {
+            const selected = tab === nextTab;
+            tab.setAttribute('aria-selected', String(selected));
+            tab.setAttribute('tabindex', selected ? '0' : '-1');
+          });
+          panels.forEach((panel) => {
+            panel.hidden = panel.id !== nextTab.getAttribute('aria-controls');
+          });
+          if (updateHash) history.replaceState(null, '', `#${nextTab.getAttribute('aria-controls')}`);
+        };
+
+        const hashTab = tabs.find((tab) => `#${tab.getAttribute('aria-controls')}` === window.location.hash);
+        if (hashTab) selectProject(hashTab, false);
+
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => selectProject(tab));
+          tab.addEventListener('keydown', (event) => {
+            let nextIndex = index;
+            if (event.key === 'ArrowDown' || event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+            else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+            else if (event.key === 'Home') nextIndex = 0;
+            else if (event.key === 'End') nextIndex = tabs.length - 1;
+            else return;
+
+            event.preventDefault();
+            selectProject(tabs[nextIndex]);
+            tabs[nextIndex].focus();
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-dino-egg]').forEach((egg) => {
+        const storageKey = 'lazy-sloth-dino-egg-open';
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const openEgg = () => {
+          egg.classList.remove('is-opening');
+          egg.classList.add('is-open');
+          egg.setAttribute('aria-label', 'Dinosaur egg opened');
+          egg.disabled = true;
+          try { sessionStorage.setItem(storageKey, 'true'); } catch {}
+        };
+
+        try {
+          if (sessionStorage.getItem(storageKey) === 'true') openEgg();
+        } catch {}
+
+        egg.addEventListener('click', () => {
+          if (egg.classList.contains('is-open') || egg.classList.contains('is-opening')) return;
+          if (reducedMotion) {
+            openEgg();
+            return;
+          }
+          egg.classList.add('is-opening');
+          window.setTimeout(openEgg, 650);
+        });
+      });
+    </script>
+
+  </body>
+</html>
