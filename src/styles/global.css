@@ -19,6 +19,15 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; min-width: 300px; overflow-x: clip; }
 body { background: var(--ink); font-size: clamp(1rem, 1.25vw, 1.25rem); line-height: 1.25; }
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 95;
+  inset: 0 0 auto;
+  height: var(--safe-top);
+  background: var(--ink);
+  pointer-events: none;
+}
 body::after {
   content: "";
   position: fixed;
@@ -67,19 +76,20 @@ h3 { font-size: clamp(1.7rem, 2.4vw, 2.8rem); }
   padding: var(--safe-top) clamp(1rem, 4vw, 4rem) 0;
   background: var(--ink);
   border-bottom: 2px solid rgba(244,234,216,.15);
-  isolation: isolate;
+  box-shadow: 0 -5rem 0 var(--ink);
 }
 .site-header::before {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   left: 0;
   right: 0;
-  bottom: 100%;
-  height: max(var(--safe-top), 4rem);
+  top: calc(-1 * max(var(--safe-top), 5rem));
+  height: max(var(--safe-top), 5rem);
   background: var(--ink);
   pointer-events: none;
 }
+.site-header > * { position: relative; z-index: 1; }
 .brand {
   display: block;
   width: clamp(7rem, 10vw, 9rem);
