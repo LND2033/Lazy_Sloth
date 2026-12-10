@@ -169,16 +169,6 @@ main {
   min-height: 48rem;
   overflow: visible;
 }
-.scene::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  pointer-events: none;
-  opacity: .055;
-  background-image: radial-gradient(rgba(244,234,216,.72) .6px, transparent .8px);
-  background-size: 7px 7px;
-}
 .scene-bg { position: absolute; inset: 0; z-index: -5; width: 100%; height: 100%; object-fit: cover; }
 .scene-asset { position: absolute; height: auto; object-fit: contain; pointer-events: none; }
 .scene-content { position: relative; z-index: 10; }
@@ -218,7 +208,7 @@ main {
   top: 0;
   width: 120vw;
   height: clamp(9rem, 15vw, 15rem);
-  background: var(--seam-art) center / 100% 100% no-repeat;
+  background: var(--seam-art) center / cover no-repeat;
   filter: saturate(.92) brightness(.78) drop-shadow(0 8px 12px rgba(11,8,16,.68));
   opacity: .9;
   transform: translate(4%, -39%) scale(-1.08, .9);
@@ -231,7 +221,7 @@ main {
   top: 50%;
   width: 110vw;
   height: clamp(9rem, 15vw, 15rem);
-  object-fit: fill;
+  object-fit: cover;
   filter:
     drop-shadow(0 -10px 15px rgba(11,8,16,.8))
     drop-shadow(0 10px 15px rgba(11,8,16,.65))
@@ -308,7 +298,6 @@ main {
 .hero-art img {
   object-fit: cover;
   object-position: center;
-  filter: brightness(1.16) saturate(1.08) contrast(1.03);
 }
 .hero::before {
   content: "";
@@ -969,7 +958,6 @@ main {
   h2 { font-size: clamp(3rem, 13vw, 4.7rem); }
 
   .hero { min-height: max(52rem, 100svh); }
-  .hero-art img { object-position: 25% center; }
   .hero::before {
     background:
       radial-gradient(ellipse 96% 64% at 18% 24%, rgba(11,8,16,.8) 0 42%, rgba(11,8,16,.3) 70%, transparent 100%),
