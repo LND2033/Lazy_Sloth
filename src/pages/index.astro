@@ -16,6 +16,7 @@ import thinkingMobile from '../../ASSETS/chapters/thinking/how-i-think-v2-mobile
 import jungleSeam from '../../ASSETS/chapters/transitions/jungle-seam.webp';
 import missionDesktop from '../../ASSETS/chapters/mission/mission-systems-desktop.webp';
 import missionMobile from '../../ASSETS/chapters/mission/mission-systems-mobile.webp';
+import newsletterChase from '../../ASSETS/chapters/newsletter/sloth-mail-dino-chase-v1.webp';
 import dinoEggClosed from '../../ASSETS/easter-egg/dino-egg-closed.png';
 import dinoEggOpen from '../../ASSETS/easter-egg/dino-egg-open.png';
 import radioComic from '../../comic/radio.png';
@@ -313,7 +314,7 @@ const graveyardComics = [
           <p class="mission-need">I DON'T NEED<br />ANOTHER LAB.<br /><span>I NEED<br />A MISSION.</span></p>
           <div class="mission-actions">
             <p class="mission-warning">Brace for Impact</p>
-            <a id="contact" class="mission-brief" href="mailto:info@lazysloth.de" aria-label="Email Lazy Sloth at info@lazysloth.de">
+            <a id="contact" class="mission-brief" href="mailto:info@lazysloth.de">
               <h3>CONTACT THE SLOTH</h3>
             </a>
           </div>
@@ -321,7 +322,65 @@ const graveyardComics = [
       </section>
     </main>
 
+    <dialog id="newsletter-preview" class="sloth-mail" aria-labelledby="sloth-mail-title" aria-describedby="sloth-mail-description sloth-mail-status">
+      <div class="sloth-mail-cover">
+        <img src={newsletterChase.src} alt="" width="1440" height="555" loading="lazy" decoding="async" />
+        <div class="sloth-mail-masthead">
+          <span class="sloth-mail-label">Contact</span>
+          <h2 id="sloth-mail-title">Sloth<br />Mail</h2>
+        </div>
+        <form method="dialog" class="sloth-mail-dismiss">
+          <button type="submit" aria-label="Close Sloth Mail" autofocus>×</button>
+        </form>
+      </div>
+      <div class="sloth-mail-body">
+        <p id="sloth-mail-description">Want to talk about my application?</p>
+        <a class="sloth-mail-contact" href="mailto:info@lazysloth.de">Email info@lazysloth.de</a>
+        <h3 class="sloth-mail-demo-title">The sloth keeps phishing.</h3>
+        <p id="sloth-mail-status">Still please contact me the oldschool way lol</p>
+        <label for="sloth-mail-address">Test email address</label>
+        <div class="sloth-mail-controls">
+          <input id="sloth-mail-address" type="email" value="raptor@example.invalid" aria-describedby="sloth-mail-status" disabled />
+          <button type="button" disabled>Test the relay</button>
+        </div>
+      </div>
+    </dialog>
+
     <script is:inline>
+      const newsletterPreview = document.getElementById('newsletter-preview');
+      const contactLink = document.getElementById('contact');
+      if (newsletterPreview && contactLink && typeof newsletterPreview.showModal === 'function') {
+        let observer;
+        const openNewsletter = () => {
+          observer?.disconnect();
+          if (!newsletterPreview.open) newsletterPreview.showModal();
+        };
+        contactLink.setAttribute('aria-haspopup', 'dialog');
+        contactLink.setAttribute('aria-controls', newsletterPreview.id);
+        contactLink.addEventListener('click', (event) => {
+          event.preventDefault();
+          openNewsletter();
+        });
+
+        if ('IntersectionObserver' in window) {
+          observer = new IntersectionObserver((entries) => {
+            if (entries[entries.length - 1].intersectionRatio >= 0.6) openNewsletter();
+          }, { threshold: 0.6 });
+          observer.observe(contactLink);
+        }
+
+        newsletterPreview.addEventListener('click', (event) => {
+          if (event.target !== newsletterPreview) return;
+          const box = newsletterPreview.getBoundingClientRect();
+          if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) {
+            newsletterPreview.close();
+          }
+        });
+        newsletterPreview.addEventListener('close', () => {
+          if (document.activeElement === document.body) contactLink.focus({ preventScroll: true });
+        });
+      }
+
       document.querySelectorAll('[data-chapter-menu]').forEach((menu) => {
         const toggle = menu.querySelector('.chapter-toggle');
         const navigation = menu.querySelector('.chapter-navigation');

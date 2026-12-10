@@ -834,6 +834,123 @@ main {
   transform: translate(3px, 3px);
 }
 
+.sloth-mail {
+  width: min(36rem, calc(100% - 2.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 2.5rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 3px solid var(--ink);
+  box-shadow: .45rem .45rem 0 var(--pink);
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+}
+.sloth-mail::backdrop { background: rgba(11, 8, 16, .78); }
+.sloth-mail-cover {
+  position: relative;
+  isolation: isolate;
+  padding: 1.4rem clamp(1.1rem, 5vw, 2rem);
+  border-bottom: 4px solid var(--ink);
+  background: var(--night);
+}
+.sloth-mail-cover img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right bottom;
+}
+.sloth-mail-cover::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(11,8,16,.85), transparent 70%);
+}
+.sloth-mail-masthead { transform: rotate(-3deg); transform-origin: left center; }
+.sloth-mail-label {
+  display: inline-block;
+  padding: .2rem .45rem;
+  background: var(--yellow);
+  font: 700 .88rem/1.2 "Courier New", monospace;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.sloth-mail h2 {
+  margin: .55rem 0 0;
+  color: var(--paper);
+  font-size: clamp(3.2rem, 10vw, 5.2rem);
+  font-style: italic;
+  line-height: .8;
+  text-shadow: 3px 3px 0 var(--pink), 5px 5px 0 var(--ink);
+}
+.sloth-mail-dismiss { position: absolute; top: .7rem; right: .7rem; margin: 0; }
+.sloth-mail-dismiss button {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font: bold 1.8rem/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.sloth-mail-dismiss button:is(:hover, :focus-visible) { background: var(--yellow); }
+.sloth-mail-dismiss button:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+.sloth-mail-body { padding: clamp(1.1rem, 5vw, 2rem); }
+.sloth-mail-body > p:first-child {
+  max-width: 40ch;
+  margin: 0 0 .65rem;
+  font: bold clamp(1.05rem, 3vw, 1.25rem)/1.4 Georgia, serif;
+}
+.sloth-mail-body label { font: bold .9rem/1.4 Arial, sans-serif; }
+.sloth-mail-contact {
+  display: inline-block;
+  max-width: 100%;
+  padding: .8rem 1rem;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
+  font: bold 1rem/1.4 Arial, sans-serif;
+  text-underline-offset: .15em;
+}
+.sloth-mail-contact:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
+.sloth-mail-demo-title {
+  margin: 1.4rem 0 .4rem;
+  padding-top: 1.1rem;
+  border-top: 1px dashed #ac9e90;
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+}
+.sloth-mail-controls { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .35rem; }
+.sloth-mail-controls input, .sloth-mail-controls button {
+  min-height: 2.75rem;
+  padding: .65rem .85rem;
+  opacity: 1;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  font: 1rem/1.25 Arial, sans-serif;
+}
+.sloth-mail-controls input { flex: 2 1 13rem; min-width: 0; background: #fffaf2; }
+.sloth-mail-controls input:disabled { color: #665c63; -webkit-text-fill-color: #665c63; }
+.sloth-mail-controls button {
+  flex: 1 1 7rem;
+  background: #eddaaa;
+  color: #4a3e36;
+  font-weight: bold;
+}
+#sloth-mail-status {
+  margin: 0 0 .8rem;
+  color: #584e48;
+  font: 1rem/1.45 Arial, sans-serif;
+}
+
 @media (max-width: 1100px) {
   h1 { font-size: clamp(4rem, 8.5vw, 7rem); }
   h2 { font-size: clamp(3.2rem, 6.6vw, 5.7rem); }
