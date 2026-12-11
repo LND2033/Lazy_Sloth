@@ -145,7 +145,7 @@ const graveyardComics = [
           <p class="escalated">That escalated.</p>
           <a
             class="comic-button audio-listen"
-            href="https://soundcloud.com/out-of-scope-543281464/sidetrackd?si=8189d1ffcd6046b5a6d54c5fb7e14612"
+            href="https://soundcloud.com/out-of-scope-543281464/sidetracked-mp3"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Listen to Sidetracked on SoundCloud — opens in a new tab"
@@ -338,17 +338,28 @@ const graveyardComics = [
         <a class="sloth-mail-contact" href="mailto:info@lazysloth.de">Email info@lazysloth.de</a>
         <h3 class="sloth-mail-demo-title">The sloth keeps phishing.</h3>
         <p id="sloth-mail-status">Still please contact me the oldschool way lol</p>
-        <label for="sloth-mail-address">Test email address</label>
-        <div class="sloth-mail-controls">
-          <input id="sloth-mail-address" type="email" value="raptor@example.invalid" aria-describedby="sloth-mail-status" disabled />
-          <button type="button" disabled>Test the relay</button>
-        </div>
+        <form id="sloth-mail-form">
+          <label for="sloth-mail-message">Write me a message</label>
+          <div class="sloth-mail-controls">
+            <textarea id="sloth-mail-message" name="message" rows="3" placeholder="Hi, lets test this..." required></textarea>
+            <button type="submit">Send</button>
+          </div>
+        </form>
       </div>
     </dialog>
 
     <script is:inline>
       const newsletterPreview = document.getElementById('newsletter-preview');
       const contactLink = document.getElementById('contact');
+      const slothMailForm = document.getElementById('sloth-mail-form');
+      const slothMailMessage = document.getElementById('sloth-mail-message');
+      if (slothMailForm && slothMailMessage) {
+        slothMailForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const message = slothMailMessage.value.replace(/\r?\n/g, '\r\n');
+          window.location.href = `mailto:info@lazysloth.de?body=${encodeURIComponent(message)}`;
+        });
+      }
       if (newsletterPreview && contactLink && typeof newsletterPreview.showModal === 'function') {
         let observer;
         const openNewsletter = () => {

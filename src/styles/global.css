@@ -918,7 +918,7 @@ main {
   font-size: clamp(1.4rem, 4vw, 1.8rem);
 }
 .sloth-mail-controls { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .35rem; }
-.sloth-mail-controls input, .sloth-mail-controls button {
+.sloth-mail-controls textarea, .sloth-mail-controls button {
   min-height: 2.75rem;
   padding: .65rem .85rem;
   opacity: 1;
@@ -926,14 +926,18 @@ main {
   border-radius: 0;
   font: 1rem/1.25 Arial, sans-serif;
 }
-.sloth-mail-controls input { flex: 2 1 13rem; min-width: 0; background: #fffaf2; }
-.sloth-mail-controls input:disabled { color: #665c63; -webkit-text-fill-color: #665c63; }
+.sloth-mail-controls textarea { flex: 2 1 13rem; min-width: 0; resize: vertical; background: #fffaf2; color: var(--ink); }
+.sloth-mail-controls textarea::placeholder { color: #665c63; opacity: 1; }
 .sloth-mail-controls button {
   flex: 1 1 7rem;
+  align-self: flex-start;
   background: #eddaaa;
   color: #4a3e36;
   font-weight: bold;
+  cursor: pointer;
 }
+.sloth-mail-controls button:hover { background: var(--yellow); }
+.sloth-mail-controls :is(textarea, button):focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
 #sloth-mail-status {
   margin: 0 0 .8rem;
   color: #584e48;
