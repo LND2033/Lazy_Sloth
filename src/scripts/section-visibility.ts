@@ -7,6 +7,7 @@ export function initializeSectionVisibility(root: Document = document): void {
       .filter((trigger) => trigger.dataset.sectionTrigger === dialog.id);
     if (!triggers.length) return;
     let lastTrigger: HTMLElement = triggers[0];
+    let autoOpenObserver: IntersectionObserver | undefined;
 
     const sync = () => {
       triggers.forEach((trigger) => {
@@ -20,6 +21,7 @@ export function initializeSectionVisibility(root: Document = document): void {
     };
     const open = (trigger?: HTMLElement) => {
       if (trigger) lastTrigger = trigger;
+      autoOpenObserver?.disconnect();
       if (!dialog.open) dialog.showModal();
       sync();
     };
@@ -46,6 +48,14 @@ export function initializeSectionVisibility(root: Document = document): void {
       if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
     });
     sync();
+    const autoOpenTrigger = triggers.find((trigger) => trigger.hasAttribute('data-section-auto-open'));
+    if (autoOpenTrigger && 'IntersectionObserver' in window) {
+      autoOpenObserver = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= .6)
+          && !root.querySelector('dialog[open]')) open(autoOpenTrigger);
+      }, { threshold: .6, rootMargin: '-100px 0px -24px 0px' });
+      autoOpenObserver.observe(autoOpenTrigger);
+    }
     if (dialog.dataset.initialState === 'shown') open();
   });
 }
