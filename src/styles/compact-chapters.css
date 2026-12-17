@@ -1,0 +1,125 @@
+/* Content-led illustrated chapters. Chapter 05 deliberately has no opt-in class. */
+.compact-chapter {
+  --chapter-gutter: clamp(1.5rem, 5vw, 5rem);
+  --chapter-space: clamp(5.5rem, 7vw, 7rem);
+  min-height: 0;
+  margin-top: 0;
+}
+.compact-chapter > .scene-content {
+  width: min(54%, 46rem);
+  min-height: 0;
+  padding: var(--chapter-space) 0 var(--chapter-space) var(--chapter-gutter);
+}
+.compact-chapter .chapter { margin-bottom: 1.15rem; }
+.compact-chapter .comic-button { padding: .7rem .95rem; font-size: 1rem; }
+.compact-chapter:not(.curiosity)::before {
+  background: radial-gradient(ellipse 75% 110% at 8% 35%, #0b0810b8 0 38%, #0b081024 73%, transparent), linear-gradient(180deg, #0b081020, transparent 70%, #0b081025);
+}
+.compact-chapter :is(.hero-art, .audio-art, .chapter-art, .mission-art) img { object-position: right center; }
+
+/* Opening statement: keep the artwork, without requiring a full screen. */
+.hero.compact-chapter { min-height: clamp(36rem, 48vw, 48rem); }
+.hero.compact-chapter .hero-copy { width: min(57%, 49rem); padding-top: calc(var(--header-total) + 2.5rem); }
+.hero.compact-chapter h1 { font-size: clamp(3.35rem, 6.8vw, 7rem); margin-bottom: 0; }
+.compact-chapter .hero-support { margin: 1.5rem 0 1.7rem; font-size: clamp(1.1rem, 1.5vw, 1.45rem); }
+
+/* Music: keep the career change and listening action together. */
+.audio.compact-chapter { min-height: clamp(35rem, 44vw, 44rem); }
+.compact-chapter .audio-copy h2 { font-size: clamp(2.4rem, 4.3vw, 4.75rem); margin-bottom: 1rem; }
+.compact-chapter .audio-punch { font-size: clamp(3.2rem, 6.2vw, 6rem); margin-bottom: 1.1rem; }
+.compact-chapter .audio-craft { display: flex; flex-wrap: wrap; gap: .25rem .8rem; max-width: 25rem; margin-bottom: 0; font-size: 1rem; line-height: 1.45; }
+.compact-chapter .audio-turn { margin: 1.1rem 0 .4rem; font-size: 1rem; line-height: 1.4; }
+.compact-chapter .escalated { margin: 0 0 1rem; font-size: clamp(1.5rem, 2.3vw, 2.5rem); }
+.compact-chapter .audio-listen { margin-top: .5rem; }
+
+/* Comic: a short introduction and the book, in the same visual frame. */
+.comic-chapter.compact-chapter { min-height: clamp(35rem, 44vw, 44rem); }
+.compact-chapter .chapter-copy > h2 { font-size: clamp(2.7rem, 4.7vw, 5.2rem); }
+.compact-chapter .chapter-punch { margin: 1.25rem 0 1rem; font-size: clamp(1.9rem, 3.2vw, 3.5rem); }
+.compact-chapter .chapter-copy > .serif { margin-bottom: 1.25rem; font-size: clamp(1rem, 1.3vw, 1.25rem); }
+.comic-chapter.compact-chapter .chapter-copy > .serif { margin-top: 1.25rem; }
+.compact-chapter .comic-cover-stage { margin-top: 1.5rem; }
+.compact-chapter .comic-cover { gap: 1.25rem; }
+.compact-chapter .comic-cover img { width: 4.5rem; }
+.compact-chapter .comic-cover-cta { padding: .7rem .85rem; font-size: .9rem; }
+
+/* Store: the card determines the height, not the browser window. */
+.compact-chapter .merch-layout {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
+  min-height: 0;
+  max-width: 84rem;
+  padding: var(--chapter-space) var(--chapter-gutter) 5rem;
+}
+.compact-chapter .merch-layout .chapter-copy { width: auto; padding: 0; }
+.compact-chapter .merch-layout .chapter-copy h2 > span { display: block; }
+.compact-chapter .merch-layout .chapter-punch { font-size: clamp(1.6rem, 3.2vw, 3rem); }
+.compact-chapter .shirt-carousel { justify-self: center; width: min(100%, clamp(16rem, 27vw, 20rem)); margin: 2.75rem 0 0; }
+.compact-chapter .collection-piece { transform: rotate(1.5deg); }
+.compact-chapter .shirt-carousel-nav { margin-top: 1.25rem; }
+
+/* Thinking: cap the crop width so a short, wide frame still shows the face. */
+.curiosity.compact-chapter { min-height: clamp(36rem, 44vw, 44rem); }
+.compact-chapter .thinking-heading { max-width: none; }
+.compact-chapter .thinking-copy h2 { font-size: clamp(3.2rem, 6vw, 6.25rem); }
+.compact-chapter .thinking-copy .serif { font-size: clamp(1.05rem, 1.6vw, 1.35rem); }
+.compact-chapter .thinking-art { width: min(62%, 44rem); }
+.compact-chapter .curiosity-aside { font-size: .95rem; }
+.compact-chapter .dino-egg { width: 8rem; height: 9rem; right: 7%; bottom: 3rem; }
+.compact-chapter .egg-caption { width: 9rem; right: calc(100% + .5rem); top: 25%; font-size: .9rem; }
+
+/* Mission: contact follows the message, rather than sitting at the bottom. */
+.mission.compact-chapter { min-height: clamp(35rem, 44vw, 44rem); }
+.compact-chapter .mission-copy h2 { font-size: clamp(2.35rem, 4.2vw, 4.75rem); margin-bottom: 0; }
+.compact-chapter .mission-hook { margin-top: 1.25rem; font-size: clamp(1.5rem, 2.6vw, 2.75rem); }
+.compact-chapter .mission-need { margin-top: 1.15rem; font-size: clamp(1.5rem, 2.4vw, 2.6rem); line-height: 1.05; }
+.compact-chapter .mission-actions { margin-top: 1.75rem; width: min(100%, 26rem); }
+.compact-chapter .mission-warning { margin-bottom: .65rem; }
+.compact-chapter .mission-brief { padding: 1rem 1.1rem; }
+.compact-chapter .mission-brief h3 { font-size: clamp(1.6rem, 2.1vw, 2.3rem); }
+
+@media (max-width: 640px) {
+  .compact-chapter { --chapter-space: 5rem; --chapter-gutter: 1.2rem; }
+  .compact-chapter:is(.hero, .audio, .comic-chapter, .curiosity, .mission) { min-height: 0; }
+  .compact-chapter > .scene-content { width: 100%; padding: 5rem 1.2rem 4rem; }
+  .compact-chapter:not(.curiosity)::before { background: linear-gradient(180deg, #0b0810a3, #0b081080 46%, transparent 85%); }
+  .compact-chapter :is(.hero-art, .audio-art, .chapter-art, .mission-art) img { object-position: center bottom; }
+
+  .hero.compact-chapter .hero-copy { width: 100%; padding-top: calc(var(--header-total) + 1.75rem); padding-bottom: 14rem; }
+  .hero.compact-chapter h1 { font-size: clamp(2.85rem, 12.5vw, 4.4rem); }
+  .compact-chapter .hero-support { margin: 1.2rem 0 1.5rem; font-size: 1.05rem; }
+
+  .audio.compact-chapter .audio-copy { padding-bottom: 16rem; }
+  .compact-chapter .audio-copy h2 { font-size: clamp(2.3rem, 10.5vw, 3.5rem); }
+  .compact-chapter .audio-punch { font-size: clamp(3rem, 13vw, 4.5rem); }
+  .compact-chapter .audio-art { inset: auto 0 0; height: 23rem; mask-image: linear-gradient(180deg, transparent, #000 25%); }
+  .compact-chapter .audio-craft { font-size: .95rem; }
+
+  .comic-chapter.compact-chapter .chapter-copy { padding-bottom: 16rem; }
+  .compact-chapter .chapter-copy > h2 { font-size: clamp(2.55rem, 11vw, 3.8rem); }
+  .compact-chapter .chapter-punch { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+  .compact-chapter .chapter-copy > .serif { font-size: 1rem; }
+  .compact-chapter .comic-cover img { width: 4rem; }
+  .compact-chapter .comic-cover { gap: 1rem; }
+  .compact-chapter .comic-cover-cta { padding: .65rem .75rem; font-size: .85rem; }
+
+  .compact-chapter .merch-layout { grid-template-columns: 1fr; gap: 1.5rem; padding: 5rem 1.2rem 4rem; }
+  .compact-chapter .merch-layout .chapter-copy h2 > span { display: inline; }
+  .compact-chapter .merch-layout .chapter-punch { margin: .85rem 0; font-size: clamp(1.65rem, 6.5vw, 2.2rem); }
+  .compact-chapter .merch-layout .chapter-copy > .serif { margin-bottom: 0; }
+  .compact-chapter .shirt-carousel { width: min(calc(100% - 1rem), 16rem); margin: 0 auto; }
+  .compact-chapter .collection-piece { transform: rotate(-1.5deg); }
+
+  .curiosity.compact-chapter .thinking-copy { padding-bottom: 0; }
+  .compact-chapter .thinking-copy h2 { font-size: clamp(2.85rem, 12vw, 4.4rem); }
+  .compact-chapter .thinking-art { width: min(100%, 36rem); margin-top: -2.5rem; }
+  .compact-chapter .dino-egg { right: 8%; bottom: 2.5rem; }
+  .compact-chapter .egg-caption { width: 10.5rem; right: -.5rem; top: -4.3rem; font-size: 1rem; }
+
+  .mission.compact-chapter .mission-copy { padding-bottom: 16rem; }
+  .compact-chapter .mission-art { inset: auto 0 0; height: 26rem; mask-image: linear-gradient(180deg, transparent, #000 25%); }
+  .compact-chapter .mission-copy h2 { font-size: clamp(2.4rem, 10vw, 3.5rem); }
+  .compact-chapter .mission-hook { font-size: clamp(1.5rem, 6.5vw, 2.1rem); }
+  .compact-chapter .mission-need { font-size: clamp(1.4rem, 5.8vw, 1.9rem); }
+  .compact-chapter .mission-actions { width: min(100%, 22rem); margin-top: 1.5rem; }
+}

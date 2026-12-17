@@ -1,0 +1,6 @@
+{
+  "generation_mode": "built-in image_gen",
+  "file": "lazy-sloth-and-friends-cover-v2.png",
+  "source": "lazy-taschenbuch-cover-v1.png",
+  "prompt": "Use case: text-localization.\nAsset type: existing illustrated pocket-comic cover for the Lazy Sloth website.\nEdit target: the supplied yellow portrait cover.\nPrimary request: rename the book. Replace ONLY the large top title \"LAZY TASCHENBUCH\" with the exact title \"LAZY SLOTH AND FRIENDS\". Set \"LAZY SLOTH\" on the first line and \"AND FRIENDS\" on the second line, fitting the same top title area with the existing exuberant cream hand-drawn comic lettering and deep purple outline.\nKeep unchanged: yellow cover background, magenta spine stripe, VOL. 01 badge, the dinosaur and sloth, their anatomy, facial expressions, clothing, radio, computers, plants, bottom \"IN THE WILD\" banner, and bottom \"TRUE STORIES. QUESTIONABLE IDEAS.\" line. Preserve the richly inked linework and paper texture, overall composition, and portrait aspect ratio.\nNo additional text, objects, characters, or duplicate accessories."
+}

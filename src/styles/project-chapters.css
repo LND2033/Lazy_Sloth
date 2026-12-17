@@ -1,0 +1,84 @@
+/* One illustrated Paperwing scene, with an interactive screen and short captions. */
+.project-lab { --paperwing-gutter: clamp(1.2rem, 5vw, 5rem); z-index: 8; min-height: 0; padding: 0 0 2rem; background: #0b0810; scroll-margin-top: var(--header-total); }
+.paperwing-hero { position: relative; display: grid; padding-top: clamp(4.5rem, 6vw, 6rem); }
+.paperwing-copy, .paperwing-stage, .paperwing-controls { grid-area: 1 / 1; }
+.paperwing-copy { position: relative; z-index: 1; align-self: start; width: 43%; padding: 1.5rem 0 1rem var(--paperwing-gutter); }
+.paperwing-copy .chapter { margin-bottom: 1.2rem; }
+.paperwing-copy h2 { margin: 0; font-size: clamp(2.4rem, 5.2vw, 6rem); line-height: .9; text-shadow: 4px 4px 0 var(--pink); }
+.paperwing-punch { margin: 1.5rem 0 0; color: var(--yellow); font-size: clamp(1.05rem, 1.7vw, 1.6rem); line-height: 1.3; }
+.paperwing-credit { margin: 1.35rem 0 0; color: #cbbcd2; font: .85rem/1.5 'Courier New', monospace; }
+.paperwing-stage { position: relative; min-width: 0; height: min(56.28vw, 44rem); overflow: hidden; mask-image: linear-gradient(180deg, #000 91%, transparent); }
+.paperwing-art { display: block; height: 100%; }
+.paperwing-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: right top; }
+.paperwing-screen { position: absolute; inset: 0 0 auto; width: 100%; height: auto; pointer-events: none; }
+.paperwing-screen--mobile { display: none; }
+.paperwing-screen-ink { fill: none; stroke: #f9df9c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.paperwing-screen-ink text { stroke: none; fill: #f9df9c; font: bold 15px 'Courier New', monospace; }
+.paperwing-screen-ink .screen-small { font-size: 10px; }
+.paperwing-screen-ink .screen-pink { stroke: #ff288f; }
+.paperwing-screen-ink .screen-check { stroke: #f5ca45; stroke-width: 5; }
+.paperwing-screen-ink .screen-plane { fill: #f9df9c; stroke: #2a0a32; stroke-width: 2; }
+.paperwing-screen [data-screen-feature] { opacity: 0; visibility: hidden; }
+.paperwing-screen [data-screen-feature][data-active] { opacity: 1; visibility: visible; }
+.paperwing-monitor { position: absolute; left: 48.5%; top: 21.3vw; width: 14%; height: 11.6vw; padding: 0; border: 0; background: transparent; transform: skew(8deg, 6deg); cursor: pointer; }
+.paperwing-monitor:hover { box-shadow: inset 0 0 1.5rem #ff008555; }
+.paperwing-monitor:focus-visible { outline: 3px dashed var(--yellow); outline-offset: 4px; }
+.paperwing-controls { position: relative; z-index: 2; width: 40%; align-self: end; padding: 0 0 3rem var(--paperwing-gutter); }
+.paperwing-feature { min-height: 2rem; max-width: 24rem; margin-bottom: 1rem; }
+.paperwing-feature [hidden] { display: none; }
+.paperwing-feature h3 { margin: 0 0 .45rem; color: var(--yellow); font-size: clamp(1.35rem, 2.15vw, 2rem); line-height: 1; }
+.paperwing-more { padding: .7rem .85rem; font-family: Impact, 'Arial Narrow', sans-serif; font-size: 1.15rem; cursor: pointer; }
+.paperwing-more span { display: inline-block; margin-left: .5rem; transition: transform .18s ease; }
+.paperwing-more:hover span { transform: rotate(90deg); }
+
+@media (min-width: 641px) and (max-width: 1100px) {
+  .paperwing-controls { grid-area: 2 / 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem 2rem; width: 100%; padding: .5rem var(--paperwing-gutter) 3rem; }
+  .paperwing-feature { min-height: 0; margin: 0; }
+  .paperwing-credit { margin-top: 1rem; }
+}
+@media (max-width: 640px) {
+  .project-lab { padding-bottom: 4rem; }
+  .paperwing-hero { display: flex; flex-direction: column; padding-top: 5rem; }
+  .paperwing-copy { width: 100%; padding: 0 var(--paperwing-gutter) 1.6rem; }
+  .paperwing-copy h2 { font-size: clamp(2.7rem, 10.8vw, 4.5rem); }
+  .paperwing-punch { margin-top: 1.2rem; font-size: 1.15rem; }
+  .paperwing-credit { margin-top: 1rem; }
+  .paperwing-stage { width: min(100%, 30rem); height: auto; align-self: center; }
+  .paperwing-art img { height: auto; }
+  .paperwing-screen--desktop { display: none; }
+  .paperwing-screen--mobile { display: block; }
+  .paperwing-monitor { left: 9%; top: 44%; width: 28%; height: 18%; transform: skew(9deg, 10deg); }
+  .paperwing-controls { width: 100%; align-self: auto; padding: .4rem var(--paperwing-gutter) 1rem; }
+  .paperwing-feature { min-height: 2rem; margin-bottom: 1rem; }
+  .paperwing-feature h3 { font-size: 1.65rem; }
+}
+@media (prefers-reduced-motion: reduce) { .paperwing-more span { transition: none; } }
+
+/* A shorter illustrated beat; the mobile artwork follows the copy. */
+.curiosity { min-height: clamp(42rem, 78svh, 54rem); margin-top: 0; scroll-margin-top: var(--header-total); background: #0c0711; }
+.curiosity .thinking-art { inset: 0 0 0 auto; width: 62%; height: 100%; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 18%); }
+.curiosity .thinking-art img { width: 200%; max-width: none; object-fit: cover; object-position: left bottom; filter: none; }
+.curiosity::before { background: linear-gradient(180deg, #0c0711 0, #0c071100 40%, #0c071100 85%, #0c0711); }
+.curiosity .thinking-copy { position: relative; display: block; padding: 6rem clamp(3rem, 7vw, 7rem); }
+.curiosity .thinking-heading { z-index: 1; max-width: 46%; }
+.curiosity .thinking-copy h2 { font-size: clamp(3.6rem, 7.2vw, 7rem); margin-bottom: 1.2rem; }
+.curiosity .thinking-copy .serif { font-size: clamp(1.1rem, 1.8vw, 1.5rem); }
+.curiosity-aside { color: #d3bfd7; font: 1rem/1.5 Arial, sans-serif; }
+.curiosity .dino-egg { left: auto; right: 9%; bottom: 3rem; transform: none; }
+
+@media (min-width: 641px) and (max-width: 960px) {
+  .curiosity { min-height: clamp(38rem, 70vw, 46rem); }
+  .curiosity .thinking-heading { max-width: 48%; }
+  .curiosity .dino-egg { width: 8rem; height: 9rem; right: 7%; bottom: 3rem; }
+  .curiosity .egg-caption { width: 9rem; right: calc(100% + .5rem); top: 25%; font-size: .9rem; }
+}
+
+@media (max-width: 640px) {
+  .curiosity { display: flex; flex-direction: column; min-height: 0; }
+  .curiosity .thinking-copy { order: 0; padding: 6rem 1.2rem 0; }
+  .curiosity .thinking-copy h2 { font-size: clamp(3rem, 12vw, 5.2rem); }
+  .curiosity .thinking-heading { max-width: 38rem; }
+  .curiosity .thinking-art { position: relative; order: 1; inset: auto; flex: none; align-self: center; width: min(100%, 36rem); height: clamp(22rem, 80vw, 32rem); margin-top: -2rem; mask-image: linear-gradient(180deg, transparent, #000 24%), linear-gradient(90deg, transparent, #000 12% 88%, transparent); mask-composite: intersect; }
+  .curiosity .dino-egg { width: 8rem; height: 9rem; right: 8%; bottom: 2.5rem; }
+  .curiosity .egg-caption { width: 10.5rem; right: -.5rem; font-size: 1rem; }
+}

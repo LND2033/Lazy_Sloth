@@ -1,0 +1,21 @@
+{
+  "generation_mode": "built-in image_gen",
+  "assets": [
+    {
+      "file": "comic/friends-reading-room-desktop-v1.png",
+      "source": "audio/sloth-recording-booth-desktop.webp",
+      "prompt": "Use case: style-transfer.\nEdit target and style reference: supplied recording-studio illustration. Transform this chapter artwork into a late-night comic-reading room in the same Lazy Sloth illustrated universe. Keep the same richly hand-inked graphic-novel style, crisp crosshatching, deep near-black purple shadows, magenta rim light and warm golden highlights.\nWide landscape 16:9 composition. On the RIGHT half, a relaxed cream-and-brown sloth in a purple hoodie and magenta sunglasses lounges in a worn chair reading a small yellow comic book. Beside him a friendly olive T-rex with small arms leans in, curious about the pages. A retro radio, a few stacked computers repurposed as a table, scattered comic books, and jungle ferns complete the reading nook. Coherent anatomy, two arms per character, one pair of sunglasses per character at most.\nThe LEFT 48% must remain dark, quiet, spacious and low-detail for large website headlines; place all characters and focal objects on the right, with their heads in the upper-right and hands/book around center-right. Room depth and dark walls extend edge-to-edge. Foreground foliage along the lower edge echoes the website references. Clearly readable dramatic illustrated scene, not a flat texture.\nNo lettering, no typography, no text on the comic book, no captions, no logo, no UI elements, no border."
+    },
+    {
+      "file": "comic/friends-reading-room-mobile-v1.png",
+      "source": "comic/friends-reading-room-desktop-v1.png",
+      "prompt": "Use case: precise-object-edit.\nEdit target: supplied Lazy Sloth comic-reading room illustration.\nCreate its PORTRAIT 2:3 mobile companion. Preserve the richly hand-inked graphic-novel style, crisp crosshatching, deep near-black purple shadows, magenta rim light and golden lamp glow. Keep the same sloth in purple hoodie and magenta sunglasses, the friendly olive T-rex leaning in, open yellow comic book with no text, worn leather chair, retro radio, old computers, stacks of comic books and ferns.\nRecompose the two characters and all focal objects into the LOWER 45% of the portrait. The sloth sits near lower-right and the T-rex leans over from lower-center, both looking at the book; keep coherent anatomy and no duplicated objects. Reserve the TOP 55% as dark, low-detail room walls with only subtle shadows; no character faces, lamps or bright focal objects there because live website headlines go on top. Foliage frames the bottom corners.\nNo text, no captions, no lettering, no logo, no UI, no border."
+    },
+    {
+      "file": "graveyard/project-graveyard-mobile-v2.png",
+      "source": "graveyard/project-graveyard-collection-v1.png",
+      "prompt": "Use case: precise-object-edit.\nEdit target: supplied wide Project Graveyard illustration. Create a PORTRAIT 2:3 mobile companion composition with exactly the same mature inked comic art style, crosshatching, dark purple and black, magenta glow, antique gold highlights and lush jungle details.\nKeep the TOP 52% dark and quiet with low-detail purple sky, leaving room for large live website type. Recompose the existing scene into the LOWER 48%: the relaxed sloth in purple hoodie and magenta sunglasses with a single empty shirt hanger, overgrown obsolete computers and old keyboards, a whimsical dinosaur skeleton rising along the far right edge, ferns and a few soft pink mushrooms. The sloth should sit lower-right, not behind the reserved top copy area. Preserve the character appearance and coherent anatomy. This is a website chapter background, not a framed poster. Retain the depth of the graveyard scene.\nNo text, no captions, no logos, no labels, no UI elements, no border."
+    }
+  ],
+  "reused_asset": "graveyard/project-graveyard-collection-v1.png"
+}
