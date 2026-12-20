@@ -1,0 +1,29 @@
+---
+import type { ImageMetadata } from 'astro';
+import ProjectTee from './ProjectTee.astro';
+
+interface Props {
+  projects: { id: string; name: string; image: ImageMetadata; alt: string; backAlt: string }[];
+}
+const { projects } = Astro.props;
+---
+
+<div class="shirt-carousel" role="region" aria-roledescription="carousel" aria-label="Project Graveyard shirts" data-shirt-carousel>
+  <div id="shirt-slides" class="shirt-slides">
+    {projects.map((project, index) => (
+      <div class="shirt-slide" data-shirt-slide role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${projects.length}: ${project.name}`} hidden={index !== 0}>
+        <ProjectTee project={project} />
+      </div>
+    ))}
+  </div>
+  <div class="shirt-carousel-nav">
+    <button class="shirt-carousel-arrow" type="button" data-shirt-prev aria-label="Previous shirt" aria-controls="shirt-slides">←</button>
+    <p class="shirt-carousel-status" data-shirt-status aria-live="polite" aria-atomic="true">1 / {projects.length}</p>
+    <button class="shirt-carousel-arrow" type="button" data-shirt-next aria-label="Next shirt" aria-controls="shirt-slides">→</button>
+  </div>
+</div>
+
+<script>
+  import { initializeShirtCarousels } from '../scripts/shirt-carousel';
+  initializeShirtCarousels();
+</script>

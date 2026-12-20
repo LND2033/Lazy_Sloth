@@ -1,0 +1,44 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  project: { id: string; name: string; image: ImageMetadata; alt: string; backAlt: string };
+}
+const { project } = Astro.props;
+const fullDesign = await getImage({ src: project.image, width: 1536, format: 'webp', quality: 95 });
+---
+
+<article id={`project-${project.id}`} class="collection-piece tee-viewer">
+  <a class="model-preview" href={fullDesign.src} data-section-trigger={`design-${project.id}`} aria-label={`View ${project.name} shirt and story`}>
+    <span class="model-frame" style={`aspect-ratio: ${project.image.width * .48} / ${project.image.height};`}>
+      <Image src={project.image} alt={project.alt} width={1400} widths={[640, 960, 1400]} sizes="(max-width: 640px) 500px, 640px" format="webp" quality={85} loading="lazy" />
+    </span>
+    <span class="model-preview-action" aria-hidden="true">↗</span>
+  </a>
+  <div class="collection-piece-footer">
+    <h3>{project.name}</h3>
+    <fieldset class="tee-side-choice" aria-label={`${project.name} shirt view`}>
+      <label><input type="radio" name={`side-${project.id}`} value="front" checked /><span>Front</span></label>
+      <label><input type="radio" name={`side-${project.id}`} value="back" /><span>Back</span></label>
+    </fieldset>
+  </div>
+</article>
+
+<dialog id={`design-${project.id}`} class="art-dialog shirt-dialog" data-section-dialog data-initial-state="hidden" aria-labelledby={`design-title-${project.id}`}>
+  <header class="collection-dialog-header">
+    <h2 id={`design-title-${project.id}`}>{project.name}</h2>
+    <form method="dialog"><button type="submit" aria-label={`Close ${project.name} design`}>Close ×</button></form>
+  </header>
+  <div class="shirt-back-viewport" data-shirt-zoom data-project-name={project.name}>
+    <button class="shirt-back-image" type="button" aria-label={`Zoom in on ${project.name} back`} aria-pressed="false">
+      <span class="model-frame" style={`aspect-ratio: ${project.image.width * .48} / ${project.image.height};`}>
+        <Image src={project.image} alt={project.backAlt} width={1536} format="webp" quality={95} loading="lazy" />
+      </span>
+    </button>
+  </div>
+</dialog>
+
+<script>
+  import { initializeShirtZoom } from '../scripts/shirt-zoom';
+  initializeShirtZoom();
+</script>

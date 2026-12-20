@@ -1,0 +1,335 @@
+---
+import { Image, getImage } from 'astro:assets';
+import '../styles/global.css';
+import '../styles/project-chapters.css';
+import ComicReader from '../components/ComicReader.astro';
+import ShirtCarousel from '../components/ShirtCarousel.astro';
+import PaperwingScreen from '../components/PaperwingScreen.astro';
+import '../styles/comic-collection.css';
+import '../styles/compact-chapters.css';
+import { sectionVisibility } from '../config/section-visibility';
+import apocalypseCity from '../../ASSETS/apocalypse-city.webp';
+import logo from '../../ASSETS/optimized/logo.webp';
+import memoryShirt from '../../ASSETS/merch/memory-os-front-back-v1.png';
+import debugstarShirt from '../../ASSETS/merch/debugstar-triceratops-front-back-v2.png';
+import evilPortalShirt from '../../ASSETS/merch/evil-portal-orange-trex-front-back-v2.png';
+import meteorHeroDesktop from '../../ASSETS/chapters/hero/meteor-hero-v7-desktop.webp';
+import meteorHeroMobile from '../../ASSETS/chapters/hero/meteor-hero-v7-mobile.webp';
+import audioDesktop from '../../ASSETS/chapters/audio/sloth-recording-booth-desktop.webp';
+import audioMobile from '../../ASSETS/chapters/audio/sloth-recording-booth-mobile.webp';
+import friendsDesktop from '../../ASSETS/chapters/comic/friends-reading-room-desktop-v1.png';
+import friendsMobile from '../../ASSETS/chapters/comic/friends-reading-room-mobile-v1.png';
+import collectionDesktop from '../../ASSETS/chapters/graveyard/project-graveyard-collection-v1.png';
+import collectionMobile from '../../ASSETS/chapters/graveyard/project-graveyard-mobile-v2.png';
+import paperwingDesktop from '../../ASSETS/chapters/paperwing/paperwing-jobcenter-desktop-v2.png';
+import paperwingMobile from '../../ASSETS/chapters/paperwing/paperwing-jobcenter-mobile-v2.png';
+import thinkingDesktop from '../../ASSETS/chapters/thinking/how-i-think-v2-desktop.webp';
+import jungleSeam from '../../ASSETS/chapters/transitions/jungle-seam.webp';
+import missionDesktop from '../../ASSETS/chapters/mission/mission-systems-desktop.webp';
+import missionMobile from '../../ASSETS/chapters/mission/mission-systems-mobile.webp';
+import newsletterChase from '../../ASSETS/chapters/newsletter/sloth-mail-dino-chase-v1.webp';
+import dinoEggClosed from '../../ASSETS/easter-egg/dino-egg-closed.png';
+import dinoEggOpen from '../../ASSETS/easter-egg/dino-egg-open.png';
+import radioComic from '../../comic/radio.png';
+import timeMachineComic from '../../comic/timemachine.png';
+import featureComic from '../../comic/feature.png';
+import pleaseAnswerComic from '../../comic/Please_Answer.png';
+import coffeeshopComic from '../../comic/Coffeeshop.png';
+import blindSpotComic from '../../comic/BLIND_SPOT.png';
+import passwordComic from '../../comic/123456.png';
+import exitComic from '../../comic/Exit.png';
+
+const slothMail = sectionVisibility('slothMail');
+const [friendsPortrait, collectionPortrait, paperwingPortrait, brandImage, favicon, seamImage, heroPortrait, shareImage] = await Promise.all([
+  getImage({ src: friendsMobile, width: 1024, format: 'webp', quality: 88 }),
+  getImage({ src: collectionMobile, width: 1024, format: 'webp', quality: 88 }),
+  getImage({ src: paperwingMobile, width: 900, format: 'webp', quality: 82 }),
+  getImage({ src: logo, width: 288, format: 'webp', quality: 85 }),
+  getImage({ src: logo, width: 64, format: 'png' }),
+  getImage({ src: jungleSeam, width: 1200, format: 'webp', quality: 82 }),
+  getImage({ src: meteorHeroMobile, width: 768, format: 'webp', quality: 82 }),
+  getImage({ src: meteorHeroDesktop, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 85 })
+]);
+const canonicalURL = new URL('/', Astro.site);
+const description = 'Security, systems, and a few overengineered side quests. Explore Lazy Sloth’s projects, music, and illustrated stories from the wild.';
+
+const fieldStories = [
+  { title: "The Internet Radio", caption: "One innocent web page. One very quiet office.", image: radioComic, alt: "A mystery web page leads the dino to the office radio. One test later, the music stops. The team buys a replacement. Root cause: curiosity." },
+  { title: "The Time Machine", caption: "Five minutes into the future. Somehow still my own time.", image: timeMachineComic, alt: "The dino moves his clock-in time forward by five minutes. The system accepts it. He has just given the company five minutes of his time." },
+  { title: "A Feature, Apparently", caption: "Remote Desktop remembered. So did the server.", image: featureComic, alt: "The company saves on ERP licenses. Windows remembers the login, Remote Desktop remembers the destination, and the server welcomes the dino back. The manager approves." },
+  { title: "Please Answer", caption: "Investigating the message. Missing every call.", image: pleaseAnswerComic, alt: "The dino boots into a live Linux distro and confirms phishing in five minutes. He keeps investigating while his phone has no service. When his colleague asks why he did not answer, he says he was busy investigating the phishing." },
+  { title: "The Coffeeshop", caption: "I went on holiday. The bug was still there when I got back.", image: coffeeshopComic, alt: "The dino just wanted to order weed. He finds his own details among exposed customer records, goes on holiday, then tells the shop in person. The owner asks him to check the patch. Two more reports later, they wave when he comes by." },
+  { title: "The Blind Spot", caption: "A whole night avoiding cameras. One small detail overlooked.", image: blindSpotComic, alt: "The dino spends a night dodging security cameras, then discovers they are dummies." },
+  { title: "The Password", caption: "The printer was fixed. The password was another story.", image: passwordComic, alt: "A technician fixes a printer and resets its password to 123456. The boss wants to keep it that way." },
+  { title: "The Exit", caption: "Admin access was only the beginning of the side quests.", image: exitComic, alt: "After an admin job and a Jobcenter appointment, the dino learns with AI agents, builds an offline smart home on an Echo Dot, experiments with DeepStack, and works on a GoPhish fork. Then he has to explain the lamp in a job application." }
+];
+
+const projectCollection = [
+  {
+    id: 'memory-os', name: 'MEMORY OS', image: memoryShirt,
+    alt: 'Memory OS shirt, front and back: an olive T-rex with magenta sunglasses wears the joke I forgot to keep it simple on the front, and the Memory OS comic on the back.',
+    backAlt: 'Back of the Memory OS shirt, with its comic printed on the fabric: AI kept forgetting yesterday. A few notes grew into an entire operating system. Status: suspiciously alive.'
+  },
+  {
+    id: 'debugstar', name: 'DEBUGSTAR', image: debugstarShirt,
+    alt: "DebugStar shirt, front and back: an ochre triceratops with a backward magenta cap wears It's just debugging with a cartoon technician on the front, and the DebugStar comic on the back.",
+    backAlt: 'An ochre triceratops with a magenta cap models the back of the DebugStar shirt, with its comic printed on the fabric: a simple remote diagnostics task grows into an overengineered support project. AI still thinks it is for debugging.'
+  },
+  {
+    id: 'evil-portal', name: 'EVIL PORTAL', image: evilPortalShirt,
+    alt: 'Evil Portal shirt, front and back: an orange T-rex with purple sunglasses wears I have a pineapple at home with a homemade router joke on the front, and the Evil Portal comic on the back.',
+    backAlt: 'An orange T-rex models the back of the Evil Portal shirt, with its comic printed on the fabric: wanting a Wi-Fi Pineapple leads to a homemade router-based awareness demo. The project is now somewhere in a drawer.'
+  }
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0810" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lazy Sloth" />
+    <meta property="og:title" content="Lazy Sloth — Security / Systems / Bad Ideas" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={new URL(shareImage.src, canonicalURL)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A relaxed sloth and dinosaurs beneath a meteor, illustrated in the Lazy Sloth comic style." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="64x64" href={favicon.src} />
+    <title>LAZY SLOTH — SECURITY / SYSTEMS / BAD IDEAS</title>
+  </head>
+  <body>
+    <a class="skip" href="#top">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="#top" aria-label="Lazy Sloth — back to top">
+          <img src={brandImage.src} alt="Lazy Sloth" width="288" height="288" />
+        </a>
+        {slothMail.published && <a class="header-contact" href="mailto:info@lazysloth.de" data-section-trigger="newsletter-preview">CONTACT</a>}
+        <div class="chapter-menu" data-chapter-menu>
+          <button class="chapter-toggle" type="button" aria-expanded="false" aria-controls="chapter-navigation">
+            CHAPTERS <span aria-hidden="true">＋</span>
+          </button>
+          <nav id="chapter-navigation" class="chapter-navigation" aria-label="Website chapters" hidden>
+            <a href="#top"><span>01</span> METEOR</a>
+            <a href="#audio"><span>02</span> MUSIC</a>
+            <a href="#side-quest"><span>03</span> LAZY SLOTH AND FRIENDS</a>
+            <a href="#projects"><span>04</span> COMING SOON</a>
+            <a href="#story"><span>05</span> PAPERWING</a>
+            <a href="#thinking"><span>06</span> HOW I THINK</a>
+            <a href="#mission"><span>007</span> MISSION</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" tabindex="-1" style={`--world-city: url("${apocalypseCity.src}"); --seam-art: url("${seamImage.src}");`}>
+      <section class="scene hero compact-chapter" aria-labelledby="hero-title">
+        <picture class="hero-art" aria-hidden="true">
+          <source media="(max-width: 640px)" srcset={heroPortrait.src} />
+          <img src={meteorHeroDesktop.src} alt="" width={meteorHeroDesktop.width} height={meteorHeroDesktop.height} fetchpriority="high" decoding="async" />
+        </picture>
+        <div class="scene-content hero-copy">
+          <p class="chapter">01 — METEOR</p>
+          <h1 id="hero-title">THE METEOR<br />WAS OUT OF<br />SCOPE.</h1>
+          <p class="hero-support serif">They had zero days.<br />65 million years ago.</p>
+          <a class="comic-button" href="#audio">ENTER ↓</a>
+        </div>
+      </section>
+      <div class="chapter-transition seam-a" aria-hidden="true"><img src={seamImage.src} alt="" width={jungleSeam.width} height={jungleSeam.height} decoding="async" /></div>
+
+      <section id="audio" class="scene audio compact-chapter" aria-labelledby="audio-title">
+        <picture class="audio-art" aria-hidden="true">
+          <source media="(max-width: 640px)" srcset={audioMobile.src} />
+          <img src={audioDesktop.src} alt="" width="1672" height="941" loading="lazy" decoding="async" fetchpriority="low" />
+        </picture>
+        <div class="scene-content audio-copy">
+          <p class="chapter">02 — MUSIC</p>
+          <h2 id="audio-title">BEFORE BREAKING<br />SYSTEMS</h2>
+          <p class="audio-punch">I BROKE<br />MIXES.</p>
+          <p class="serif audio-turn">Then came admin access.</p>
+          <a
+            class="comic-button audio-listen"
+            href="https://soundcloud.com/out-of-scope-543281464/sidetracked-mp3"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Listen to Sidetracked on SoundCloud — opens in a new tab"
+          >LISTEN →</a>
+        </div>
+      </section>
+      <div class="chapter-transition seam-c" aria-hidden="true"><img src={seamImage.src} alt="" width={jungleSeam.width} height={jungleSeam.height} loading="lazy" decoding="async" /></div>
+      <section id="side-quest" class="scene illustrated-chapter comic-chapter compact-chapter" aria-labelledby="incident-title">
+        <picture class="chapter-art" aria-hidden="true">
+          <source media="(max-width: 640px)" srcset={friendsPortrait.src} />
+          <Image src={friendsDesktop} alt="" width={1672} format="webp" quality={88} loading="lazy" decoding="async" />
+        </picture>
+        <div class="scene-content chapter-copy">
+          <p class="chapter">03 — IN THE WILD</p>
+          <h2 id="incident-title">LAZY SLOTH<br />AND FRIENDS.</h2>
+          <p class="serif">Eight true stories.</p>
+          <ComicReader pages={fieldStories} />
+        </div>
+      </section>
+      <div class="chapter-transition seam-a" aria-hidden="true"><img src={seamImage.src} alt="" width={jungleSeam.width} height={jungleSeam.height} loading="lazy" decoding="async" /></div>
+      <section id="projects" class="scene illustrated-chapter merch-collection compact-chapter" aria-labelledby="collection-title">
+        <picture class="chapter-art" aria-hidden="true">
+          <source media="(max-width: 640px)" srcset={collectionPortrait.src} />
+          <Image src={collectionDesktop} alt="" width={1672} format="webp" quality={88} loading="lazy" decoding="async" />
+        </picture>
+        <div class="merch-layout">
+          <div class="scene-content chapter-copy">
+            <p class="chapter">04 — PROJECT GRAVEYARD</p>
+            <h2 id="collection-title">COMING <span>SOON.</span></h2>
+            <p class="chapter-punch">DEAD PROJECTS.<br />GREAT T-SHIRTS.</p>
+          </div>
+          <ShirtCarousel projects={projectCollection} />
+        </div>
+      </section>
+      <div class="chapter-transition seam-b" aria-hidden="true"><img src={seamImage.src} alt="" width={jungleSeam.width} height={jungleSeam.height} loading="lazy" decoding="async" /></div>
+
+      <section id="story" class="scene project-lab" aria-labelledby="origin-title">
+        <div class="paperwing-hero" data-project-overview>
+          <div class="paperwing-copy">
+            <p class="chapter">05 — PAPERWING</p>
+            <h2 id="origin-title">JUST ONE<br /><span>MORE FEATURE.</span></h2>
+            <p class="paperwing-punch serif">A custom application.<br />For my application.</p>
+            <p class="paperwing-credit">My GoPhish fork.</p>
+          </div>
+          <div class="paperwing-stage">
+            <picture class="paperwing-art">
+              <source media="(max-width: 640px)" srcset={paperwingPortrait.src} width={paperwingPortrait.attributes.width} height={paperwingPortrait.attributes.height} />
+              <Image src={paperwingDesktop} alt="A furious dinosaur Jobcenter worker holds CV.md and shouts: YOU JUST HAD TO SEND THE CV.md. The sloth, in a purple hoodie, proudly presents Paperwing on his retro computer instead." width={1672} format="webp" quality={88} loading="lazy" decoding="async" />
+            </picture>
+            <PaperwingScreen />
+            <PaperwingScreen mobile />
+            <button type="button" class="paperwing-monitor" data-paperwing-next aria-controls="paperwing-feature" aria-label="Show the next feature on Paperwing’s illustrated screen"></button>
+          </div>
+          <div class="paperwing-controls">
+            <div class="paperwing-feature" id="paperwing-feature" role="status" aria-live="polite" aria-atomic="true">
+              <div data-paperwing-feature="0"><h3>PAGE EDITOR</h3></div>
+              <div data-paperwing-feature="1" hidden><h3>PAGE FLOWS</h3></div>
+              <div data-paperwing-feature="2" hidden><h3>MICROSOFT 365</h3></div>
+            </div>
+            <button type="button" class="comic-button paperwing-more" data-paperwing-next aria-controls="paperwing-feature">ONE MORE FEATURE <span aria-hidden="true">＋</span></button>
+          </div>
+        </div>
+      </section>
+      <div class="chapter-transition seam-b" aria-hidden="true"><img src={seamImage.src} alt="" width={jungleSeam.width} height={jungleSeam.height} loading="lazy" decoding="async" /></div>
+
+      <section id="thinking" class="scene thinking curiosity compact-chapter" aria-labelledby="thinking-title">
+        <picture class="thinking-art" aria-hidden="true">
+          <img src={thinkingDesktop.src} alt="" width="1672" height="941" loading="lazy" decoding="async" />
+        </picture>
+        <div class="scene-content thinking-copy">
+          <div class="thinking-heading">
+            <p class="chapter">06 — HOW I THINK</p>
+            <h2 id="thinking-title">SOMETHING<br />DOESN'T<br /><span>ADD UP.</span></h2>
+            <p class="serif">That's where I get interested.</p>
+          </div>
+        </div>
+        <button class="dino-egg" type="button" aria-label="Open dinosaur egg" data-dino-egg>
+          <span class="egg-visual" aria-hidden="true">
+            <Image class="egg-sprite egg-sprite-closed" src={dinoEggClosed} alt="" width={180} height={180} format="webp" loading="lazy" />
+            <Image class="egg-sprite egg-sprite-open" src={dinoEggOpen} alt="" width={180} height={180} format="webp" loading="lazy" />
+            <span class="egg-caption">Dinosaur<br />Naming System</span>
+          </span>
+        </button>
+      </section>
+      <div class="chapter-transition seam-c" aria-hidden="true"><img src={seamImage.src} alt="" width={jungleSeam.width} height={jungleSeam.height} loading="lazy" decoding="async" /></div>
+
+      <section id="mission" class="scene mission compact-chapter" aria-labelledby="mission-title">
+        <picture class="mission-art" aria-hidden="true">
+          <source media="(max-width: 640px)" srcset={missionMobile.src} />
+          <img src={missionDesktop.src} alt="" width="1672" height="941" loading="lazy" decoding="async" fetchpriority="low" />
+        </picture>
+        <div class="scene-content mission-copy">
+          <p class="chapter">007 — MISSION</p>
+          <h2 id="mission-title">A FEW TRICKS<br />UP MY SLEEVE.</h2>
+          <p class="mission-need"><span>I NEED A MISSION.</span></p>
+          {slothMail.published && <div class="mission-actions">
+            <a id="contact" class="mission-brief" href="mailto:info@lazysloth.de"
+              data-section-trigger="newsletter-preview" data-section-auto-open>
+              <h3>CONTACT THE SLOTH</h3>
+            </a>
+          </div>}
+        </div>
+      </section>
+    </main>
+
+    {slothMail.published && <dialog id="newsletter-preview" class="sloth-mail" aria-labelledby="sloth-mail-title"
+      data-section-dialog data-initial-state={slothMail.initialState}>
+      <div class="sloth-mail-cover">
+        <img src={newsletterChase.src} alt="" width="1440" height="555" loading="lazy" decoding="async" />
+        <div class="sloth-mail-masthead">
+          <h2 id="sloth-mail-title">Sloth<br />Mail</h2>
+        </div>
+        <form method="dialog" class="sloth-mail-dismiss">
+          <button type="submit" aria-label="Close Sloth Mail" autofocus>×</button>
+        </form>
+      </div>
+      <div class="sloth-mail-body">
+        <div class="sloth-mail-address">
+          <a class="sloth-mail-contact" href="mailto:info@lazysloth.de">info@lazysloth.de</a>
+          <button type="button" class="sloth-mail-copy" data-copy-email hidden>Copy email</button>
+        </div>
+        <form id="sloth-mail-form" hidden>
+          <label for="sloth-mail-message">Write me a message</label>
+          <div class="sloth-mail-controls">
+            <textarea id="sloth-mail-message" name="message" rows="4" placeholder="Hi, lets test this..." aria-describedby="sloth-mail-hint" maxlength="4000" required></textarea>
+            <button type="submit">Send</button>
+          </div>
+        </form>
+        <p class="sloth-mail-hint" id="sloth-mail-hint" hidden>Opens a draft in your email app.</p>
+        <p id="sloth-mail-status" role="status" aria-live="polite"></p>
+      </div>
+    </dialog>}
+
+    <script>
+      import { initializeSectionVisibility } from '../scripts/section-visibility';
+      import { initializeProjectOverview } from '../scripts/project-overview';
+      import { initializeContact } from '../scripts/contact';
+      import { initializeChapterNavigation } from '../scripts/chapter-navigation';
+      initializeSectionVisibility();
+      initializeProjectOverview();
+      initializeContact();
+      initializeChapterNavigation();
+    </script>
+
+    <script is:inline>
+      document.querySelectorAll('[data-dino-egg]').forEach((egg) => {
+        const storageKey = 'lazy-sloth-dino-egg-open';
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const openEgg = () => {
+          egg.classList.remove('is-opening');
+          egg.classList.add('is-open');
+          egg.setAttribute('aria-label', 'Dinosaur egg opened');
+          egg.disabled = true;
+          try { sessionStorage.setItem(storageKey, 'true'); } catch {}
+        };
+
+        try {
+          if (sessionStorage.getItem(storageKey) === 'true') openEgg();
+        } catch {}
+
+        egg.addEventListener('click', () => {
+          if (egg.classList.contains('is-open') || egg.classList.contains('is-opening')) return;
+          if (reducedMotion) {
+            openEgg();
+            return;
+          }
+          egg.classList.add('is-opening');
+          window.setTimeout(openEgg, 650);
+        });
+      });
+    </script>
+
+  </body>
+</html>

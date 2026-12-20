@@ -1,0 +1,48 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import cover from '../../ASSETS/merch/lazy-sloth-and-friends-cover-v2.png';
+interface Props {
+  pages: { title: string; caption: string; image: ImageMetadata; alt: string }[];
+}
+const { pages } = Astro.props;
+const firstPage = await getImage({ src: pages[0].image, width: 1100, format: 'webp', quality: 88 });
+---
+
+<div class="comic-reader" data-comic-reader>
+  <div class="comic-cover-stage">
+    <button class="comic-cover" type="button" data-comic-open aria-label="Read Lazy Sloth and Friends" aria-haspopup="dialog" aria-controls="friends-comic-reader" aria-expanded="false">
+      <Image src={cover} alt="Lazy Sloth and Friends, volume 01: a curious dinosaur, a very relaxed sloth, and an office radio." format="webp" quality={85} width={240} loading="lazy" />
+      <span class="comic-cover-cta">Read comic <span aria-hidden="true">↗</span></span>
+    </button>
+  </div>
+  <dialog id="friends-comic-reader" class="art-dialog comic-reader-dialog" data-comic-dialog aria-labelledby="friends-reader-title">
+    <header class="collection-dialog-header">
+      <h2 id="friends-reader-title">Lazy Sloth and Friends</h2>
+      <form method="dialog"><button type="submit" aria-label="Close Lazy Sloth and Friends">Close ×</button></form>
+    </header>
+  <div class="comic-reading-area">
+  <div class="comic-book" tabindex="0" role="region" aria-label="Lazy Sloth and Friends comic reader" data-comic-book>
+    {pages.map((page, index) => (
+      <article class="comic-sheet" data-comic-page data-page-title={page.title} aria-label={`Page ${index + 1}: ${page.title}`} hidden={index !== 0}>
+        <figure class="comic-page-art">
+          <Image src={page.image} alt={page.alt} format="webp" quality={88} width={1100} loading="lazy" decoding="async" draggable="false" />
+          <figcaption><span>{page.title}</span><span>{String(index + 1).padStart(2, '0')}</span></figcaption>
+        </figure>
+      </article>
+    ))}
+  </div>
+  </div>
+  <div class="comic-reader-controls">
+    <button class="reader-button" type="button" data-comic-prev disabled aria-label="Previous page">← <span>Back</span></button>
+    <span class="comic-pagination" data-comic-status aria-live="polite" aria-atomic="true"></span>
+    <button class="reader-button" type="button" data-comic-next aria-label="Next page"><span>Next</span> →</button>
+  </div>
+  </dialog>
+  <noscript><p class="comic-noscript">Enable JavaScript to turn the pages, or <a href={firstPage.src}>read the first comic here</a>.</p></noscript>
+</div>
+
+<script>
+  import { initializeComicReaders } from '../scripts/comic-reader';
+  initializeComicReaders();
+</script>
